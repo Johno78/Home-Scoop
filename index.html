@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Scoop</title>
+<meta name="claude:search" content="Home Scoop, a recipe app for the Ninja Creami ice cream maker. Browse ice cream, sorbet, gelato, protein and milkshake recipes scaled to your tub size, track tubs through their 24 hour freeze, tick off cupboard ingredients, build a Tesco shopping list, and look up hints, tips, fixes and TikTok videos. Food photo for every recipe, strawberry pink and chocolate look.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Home Scoop">
+<meta name="theme-color" content="#ff9db5">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#2a1310);--ink:light-dark(#3a1a14,#ffeef0);--soft:light-dark(#7a4a42,#e3b9b6);--pink:light-dark(#ff9db5,#8f2f4b);--pale:light-dark(#ffe9ee,#3d1d1a);--line:light-dark(#f3c9d2,#5c3230);--red:light-dark(#c4122f,#ff8b9c);--btn:#c4122f;--card:light-dark(#fff,#351a16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:32px;margin-bottom:6px}h3{margin:0;font-size:20px;line-height:1.2}p{margin:0 0 12px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:16px}
+.btn{min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--btn);color:#fff;font-weight:700}
+.ghost{background:none;border:2px solid var(--red);color:var(--red)}
+.link{background:none;border:0;padding:10px 0;min-height:44px;color:var(--red);font-weight:600;text-decoration:underline}
+input,textarea{width:100%;min-height:46px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);font-size:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--pink);overflow:hidden}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:end;gap:8px;padding-top:22px}
+.top h1{font-size:clamp(40px,8vw,64px)}
+.top p{margin:8px 0 20px;max-width:34ch;font-weight:500}
+.top svg{display:block;width:100%}
+nav{position:sticky;top:0;z-index:9;background:var(--ink)}
+nav .wrap{display:flex;padding-inline:4px}
+nav a{flex:1;text-align:center;padding:14px 2px;color:var(--bg);font-weight:600;font-size:14px;text-decoration:none;border-bottom:4px solid transparent}
+nav a.on{border-color:#ff9db5}
+main{padding-block:24px 70px}
+@media(min-width:800px){.top .wrap{grid-template-columns:1fr 260px}nav a{font-size:16px}}
+</style>
+<header class="top"><div class="wrap">
+<div><h1>Home Scoop</h1><p>Creami recipes, tub timers and a Tesco list for whatever you're missing.</p></div>
+<svg viewBox="0 0 200 190" aria-hidden="true"><path d="M52 104h96l-48 130z" fill="#e2a55b"/><path d="M66 104l52 90M92 104l36 62M134 104l-52 90M108 104l-36 62" stroke="#b97a35" stroke-width="4"/><circle cx="68" cy="82" r="36" fill="#6b3524"/><circle cx="132" cy="82" r="36" fill="#fff3d6"/><circle cx="100" cy="50" r="38" fill="#ff5f82"/><path d="M34 92q10 22 20 8 9 22 22 6 10 16 24 2 12 18 24 0 12 16 22-2 12 12 22-14z" fill="#fff3d6"/><path d="M34 92q10 22 20 8 9 22 22 6 8 10 22 4l-6-24z" fill="#6b3524"/><path d="M80 30q12-12 26-8" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".7"/><circle cx="104" cy="12" r="10" fill="#c4122f"/><path d="M105 4q6-10 18-8" stroke="#3a1a14" stroke-width="3" fill="none"/></svg>
+</div></header>
+<nav><div class="wrap" id="nav"><a href="#recipes">Recipes</a><a href="#freezer">Freezer</a><a href="#shopping">Shopping</a><a href="#cupboard">Cupboard</a><a href="#tips">Tips</a></div></nav>
+<main class="wrap">
+
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:6px 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.size{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:18px;align-items:start}
+.card{border-radius:22px;overflow:hidden;background:var(--card);border:2px solid var(--line);position:relative}
+.art{display:block;object-fit:cover}.card .art{width:100%;height:auto;aspect-ratio:3/2}
+.fav{position:absolute;top:10px;right:10px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center}
+.fav svg{width:24px;fill:none;stroke:#c4122f;stroke-width:2}.fav[aria-pressed=true] svg{fill:#c4122f}
+summary{list-style:none;cursor:pointer;padding:14px 16px}summary::-webkit-details-marker{display:none}
+.meta{font-size:14px;color:var(--soft);margin-top:4px}
+.state{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--red)}
+.state.ok{color:var(--ink);background:#ffe08a;color:#3a1a14;border-radius:99px;padding:2px 12px}
+.body{padding:0 16px 16px}.body h4{margin:16px 0 4px;font-size:16px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--line);padding:4px 0}
+.rows .n{flex:1}.rows small{color:var(--soft);font-size:14px}
+.shop{flex:none;padding:9px 14px;border-radius:99px;background:var(--pale);color:var(--red);font-weight:700;font-size:14px;text-decoration:none}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--soft)}.have .dot{background:#f2b600;border-color:#f2b600}
+ol{margin:0;padding-left:22px}ol li{margin-bottom:6px}
+.prog{background:var(--pale);border-radius:14px;padding:10px 14px;margin-top:14px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.empty{background:var(--pale);border-radius:18px;padding:24px;margin-top:18px}
+</style>
+<section id="v-recipes">
+<input type="search" id="q" placeholder="Search a flavour or ingredient" aria-label="Search recipes">
+<div class="chips" id="cats"></div>
+<div class="size"><span>My tubs:</span><button class="chip" data-size="1">Standard, about 480ml</button><button class="chip" data-size="1.5">Deluxe, about 710ml</button></div>
+<div class="grid" id="list"></div>
+</section>
+
+<style>
+.tub{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:2px solid var(--line)}
+.tub .art{width:84px;height:84px;border-radius:16px}
+.bar{height:12px;border-radius:9px;background:var(--pale);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#ff5f82}
+.big{font-size:20px;font-weight:700}
+</style>
+<section id="v-freezer" hidden>
+<h2>In the freezer</h2><p>Every base needs 24 hours, even if it looks solid sooner. Tap "Start freezing" on a recipe and its tub shows up here.</p>
+<div id="tubs"></div>
+</section>
+
+<style>
+.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.rows input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:#c4122f;margin:0}
+.rows label{flex:1;display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+.got label{text-decoration:line-through;opacity:.6}
+form{display:flex;gap:8px;margin:14px 0}
+.x{width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--soft)}
+</style>
+<section id="v-shopping" hidden>
+<h2>Shopping list</h2><p id="src"></p>
+<div class="two"><div>
+<ul class="rows" id="shop"></ul>
+<form id="addf"><input id="extra" placeholder="Add something else" aria-label="Add an item"><button class="btn">Add</button></form>
+<div class="acts"><button class="btn" id="copy">Copy list</button><button class="btn ghost" id="toCup">Ticked items to cupboard</button></div>
+</div><div><h3>Tubs on this list</h3><ul class="rows" id="plan"></ul>
+<h3 style="margin-top:26px">Handy kit</h3><ul class="rows" id="kit"></ul></div></div>
+</section>
+
+<section id="v-cupboard" hidden>
+<h2>My cupboard</h2><p>Tick what you've already got. Recipes then show what's missing, and those items stay off the shopping list.</p>
+<ul class="rows two" style="gap:0 28px" id="cup"></ul><button class="link" id="clr">Clear all ticks</button>
+</section>
+
+<style>
+.tips{display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.tips>div{padding:18px;border-radius:20px;background:var(--pale)}
+.tips h3{margin-bottom:8px}.tips ul{margin:0;padding-left:20px}.tips li{margin-bottom:8px}
+.stop{background:var(--btn)!important;color:#fff}
+.fix details{border-bottom:1px solid var(--line)}.fix summary{padding:13px 0;font-weight:600}.fix p{padding-bottom:4px}
+</style>
+<section id="v-tips" hidden>
+<h2>Hints and tips</h2><p>Your first tub in one line: mix, fill to the line, freeze flat for 24 hours, spin, re-spin if it's crumbly.</p>
+<div class="tips" id="tips"></div>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('hs_'+k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem('hs_'+k,JSON.stringify(v))}catch(e){}};
+// ---- ingredients: key: [name, Tesco search]
+const I={
+cream:['Double cream'],milk:['Whole milk'],semi:['Semi-skimmed milk'],cheese:['Cream cheese, full fat','full fat soft cheese'],sugar:['Caster sugar'],vanilla:['Vanilla extract'],cocoa:['Cocoa powder'],mint:['Peppermint extract'],chips:['Dark chocolate chips'],oreo:['Oreo biscuits','oreo'],caramel:['Tinned caramel','carnation caramel'],salt:['Sea salt flakes'],straw:['Strawberries'],biscoff:['Biscoff spread'],biscuit:['Biscoff biscuits','lotus biscoff biscuits'],pb:['Smooth peanut butter'],cups:['Mini peanut butter cups','reeses mini cups'],coffee:['Instant espresso powder','instant espresso'],raisin:['Raisins'],rum:['Dark rum'],baileys:['Irish cream liqueur','irish cream'],custard:['Tinned custard','ambrosia custard tin'],honey:['Honey'],crunchie:['Crunchie bar','crunchie'],pudding:['Christmas pudding'],yolk:['Egg yolks','large eggs'],syrup:['Golden syrup'],nut:['Chocolate hazelnut spread','nutella'],peach:['Tinned peaches in syrup','peach slices in syrup'],pine:['Tinned pineapple in juice','pineapple chunks in juice'],mango:['Frozen mango'],lime:['Lime juice','limes'],lemon:['Lemon juice','lemons'],rasp:['Raspberries'],oj:['Orange juice'],shake:['Chocolate protein shake','chocolate protein milk drink'],angel:['Sugar-free chocolate Angel Delight','angel delight chocolate no added sugar'],whey:['Vanilla protein powder'],greek:['Greek yoghurt, full fat','greek yogurt'],sweet:['Granulated sweetener'],banana:['Bananas'],cinn:['Ground cinnamon'],berries:['Frozen mixed berries'],coco:['Tinned coconut milk, full fat','coconut milk'],ice:['Vanilla ice cream'],malt:['Maltesers']};
+// ---- recipes. Amounts are for one standard tub. m = mix-ins (not scaled: 45g is the limit)
+const B='Pour into the tub, keeping below the MAX FILL line. Lid on, freeze flat for 24 hours.';
+const CC='Soften the cream cheese in the microwave for 10 seconds, then beat in the sugar';
+const F={Gelato:'Ice Cream','Smoothie Bowl':'Lite Ice Cream','Frozen Yoghurt':'Ice Cream'};
+const R=[
+{id:'vanilla',n:'Classic vanilla',c:'ice',p:'Ice Cream',col:['#fff0c4','#ffc94d'],i:[['cheese',20,'g'],['sugar',55,'g'],['vanilla',1,'tsp'],['cream',150,'ml'],['milk',230,'ml']],s:[CC+' and vanilla until smooth.','Whisk in the cream and milk slowly until the sugar has gone.',B],t:'Start here. Get this one right and most of the others are the same method.'},
+{id:'xmas',n:'Christmas pudding',c:'ice',p:'Ice Cream',col:['#f7e3bd','#a81c34'],i:[['cheese',20,'g'],['sugar',45,'g'],['vanilla',1,'tsp'],['cream',150,'ml'],['milk',230,'ml']],m:[['pudding',45,'g']],s:[CC+' and vanilla.','Whisk in the cream and milk.',B],t:'Uses up the leftovers. Crumble cooked, cold pudding and check it for coins first. Puddings often contain nuts and alcohol.'},
+{id:'choc',n:'Double chocolate',c:'ice',p:'Ice Cream',col:['#6b3524','#ff9db5'],i:[['cheese',20,'g'],['sugar',65,'g'],['cocoa',15,'g'],['cream',150,'ml'],['milk',220,'ml']],m:[['chips',40,'g']],s:[CC+' and cocoa to a thick paste.','Loosen with a splash of milk, then whisk in the rest and the cream.',B],t:'Make the paste first. Cocoa tipped straight into cold milk goes lumpy.'},
+{id:'mint',n:'Mint choc chip',c:'ice',p:'Ice Cream',col:['#bfead2','#3a1a14'],i:[['cheese',20,'g'],['sugar',60,'g'],['mint',.5,'tsp'],['cream',150,'ml'],['milk',230,'ml']],m:[['chips',40,'g']],s:[CC+' and peppermint.','Whisk in the cream and milk. Add a drop of green colouring if you like.',B],t:'Peppermint extracts vary a lot. Start low and taste before freezing.'},
+{id:'oreo',n:'Cookies and cream',c:'ice',p:'Ice Cream',col:['#f4f1ee','#4b6bd6'],i:[['cheese',20,'g'],['sugar',50,'g'],['vanilla',1,'tsp'],['cream',150,'ml'],['milk',230,'ml']],m:[['oreo',4,'']],s:[CC+' and vanilla.','Whisk in the cream and milk.',B],t:'Break the biscuits into big pieces. Mix-In crushes soft things further.'},
+{id:'caramel',n:'Salted caramel',c:'ice',p:'Ice Cream',col:['#e0a050','#7a3b14'],i:[['caramel',120,'g'],['salt',.5,'tsp'],['cream',120,'ml'],['milk',200,'ml']],s:['Warm the caramel slightly and beat until smooth.','Whisk in the salt, then the milk and cream.',B],t:'Drizzle extra caramel on top when serving. Sauces don\'t work as mix-ins.'},
+{id:'biscoff',n:'Biscoff',c:'ice',p:'Ice Cream',col:['#d08a4e','#fff0c4'],i:[['biscoff',60,'g'],['sugar',35,'g'],['cream',130,'ml'],['milk',210,'ml']],m:[['biscuit',4,'']],s:['Microwave the spread for 20 seconds until runny.','Whisk in the sugar, then the milk and cream a little at a time.',B]},
+{id:'straw',n:'Strawberries and cream',c:'ice',p:'Ice Cream',col:['#ff9db5','#c4122f'],i:[['straw',150,'g'],['sugar',55,'g'],['cream',130,'ml'],['milk',110,'ml']],s:['Blend the strawberries and sugar until smooth. Leave 10 minutes.','Stir in the cream and milk.',B],t:'Use frozen strawberries in winter, thawed first with their juice.'},
+{id:'pb',n:'Peanut butter cup',c:'ice',p:'Ice Cream',nuts:1,col:['#dba765','#6b3524'],i:[['pb',50,'g'],['sugar',50,'g'],['cream',120,'ml'],['milk',220,'ml']],m:[['cups',45,'g']],s:['Warm the peanut butter for 20 seconds, then beat in the sugar.','Whisk in the milk and cream gradually.',B]},
+{id:'coffee',n:'Coffee shop',c:'ice',p:'Ice Cream',col:['#b98a63','#3a1a14'],i:[['coffee',1,'tbsp'],['sugar',60,'g'],['cream',150,'ml'],['milk',200,'ml']],s:['Dissolve the coffee and sugar in 2 tbsp hot water. Let it cool.','Stir in the milk and cream.',B],t:'Pour a hot espresso over a scoop for an affogato.'},
+{id:'honey',n:'Manx honey and honeycomb',c:'ice',p:'Ice Cream',col:['#ffd772','#c4122f'],i:[['honey',60,'g'],['cream',150,'ml'],['milk',210,'ml']],m:[['crunchie',1,' bar']],s:['Warm the honey with a few spoonfuls of the milk until runny.','Whisk in the rest of the milk and the cream.',B],t:'Any local honey works. Not for babies under one, because of the honey.'},
+{id:'custard',n:'Two-minute custard',c:'ice',p:'Ice Cream',col:['#ffe08a','#ff5f82'],i:[['custard',400,'g'],['vanilla',1,'tsp']],s:['Stir the vanilla into the custard.',B],t:'The laziest good one here. Stir in 2 tbsp jam before freezing for a school-dinner version.'},
+{id:'rum',n:'Rum and raisin',c:'boozy',p:'Ice Cream',alc:1,col:['#f3dca8','#5b2a4a'],i:[['rum',2,'tbsp'],['sugar',50,'g'],['vanilla',1,'tsp'],['cream',150,'ml'],['milk',200,'ml']],m:[['raisin',40,'g']],s:['Soak the raisins in the rum overnight. Drain them, keeping the rum, and chill them for mixing in later.','Whisk the rum, sugar, vanilla, milk and cream until dissolved.',B],t:'Don\'t add more rum. Alcohol stops the base freezing hard.'},
+{id:'baileys',n:'Irish cream',c:'boozy',p:'Ice Cream',alc:1,col:['#d9b38c','#2f5d3a'],i:[['baileys',45,'ml'],['sugar',40,'g'],['cream',140,'ml'],['milk',200,'ml']],m:[['chips',30,'g']],s:['Whisk everything until the sugar dissolves.',B],t:'Give this one a bit longer than 24 hours if your freezer runs warm.'},
+{id:'gelato',n:'Vanilla custard gelato',c:'gelato',p:'Gelato',col:['#ffe9a8','#e2734a'],i:[['yolk',4,''],['sugar',55,'g'],['syrup',1,'tbsp'],['vanilla',1,'tsp'],['cream',250,'ml'],['milk',90,'ml']],s:['Whisk the yolks, sugar, syrup and vanilla in a pan. Stir in the cream and milk.','Heat gently, stirring all the time, until it reaches 74 to 79°C on a thermometer. Any hotter and it curdles.','Sieve it and cool the bowl quickly in iced water.',B]},
+{id:'nut',n:'Chocolate hazelnut gelato',c:'gelato',p:'Gelato',nuts:1,col:['#8a5236','#f1c27a'],i:[['nut',70,'g'],['yolk',2,''],['sugar',25,'g'],['cream',150,'ml'],['milk',180,'ml']],s:['Whisk the yolks and sugar in a pan, then add the milk and cream.','Stir over a gentle heat until it reaches 74 to 79°C.','Take off the heat, whisk in the spread, sieve and cool quickly in iced water.',B]},
+{id:'peach',n:'Tinned peach sorbet',c:'sorbet',p:'Sorbet',df:1,col:['#ffb46b','#ff5f82'],i:[['peach',415,'g']],s:['Tip the fruit and syrup into the tub. Press the fruit under the liquid.','Stop at the MAX FILL line. Lid on, freeze flat for 24 hours.'],t:'One ingredient. Fruit in syrup spins smoother than fruit in juice.'},
+{id:'pine',n:'Pineapple sorbet',c:'sorbet',p:'Sorbet',df:1,col:['#ffe14d','#0f8b8d'],i:[['pine',430,'g']],s:['Tip the pineapple and juice into the tub, pressing the fruit under.','Stop at the MAX FILL line. Lid on, freeze flat for 24 hours.'],t:'A spoonful of coconut milk on the re-spin turns it into a piña colada.'},
+{id:'ssorb',n:'Strawberry sorbet',c:'sorbet',p:'Sorbet',df:1,col:['#f0334f','#ffd0da'],i:[['straw',320,'g'],['sugar',60,'g']],s:['Dissolve the sugar in 60ml hot water (90ml for a Deluxe tub).','Blend with the strawberries until smooth.',B]},
+{id:'mango',n:'Mango and lime sorbet',c:'sorbet',p:'Sorbet',df:1,col:['#ffa61f','#fff0a8'],i:[['mango',330,'g'],['sugar',40,'g'],['lime',2,'tbsp']],s:['Thaw the mango fully.','Blend with the sugar, lime and 50ml water (75ml for a Deluxe tub).',B]},
+{id:'lemon',n:'Sharp lemon sorbet',c:'sorbet',p:'Sorbet',df:1,col:['#fff27a','#ff8a3d'],i:[['lemon',110,'ml'],['sugar',130,'g']],s:['Dissolve the sugar in 220ml hot water (330ml for a Deluxe tub).','Cool, then stir in the lemon juice.',B],t:'It looks like a lot of sugar. It\'s what keeps it scoopable.'},
+{id:'rasp',n:'Raspberry and orange sorbet',c:'sorbet',p:'Sorbet',df:1,col:['#d81e5b','#ffa94d'],i:[['rasp',250,'g'],['sugar',60,'g'],['oj',120,'ml']],s:['Warm the orange juice and dissolve the sugar in it.','Blend with the raspberries. Sieve out the seeds if you want it smooth.',B]},
+{id:'protein',n:'Chocolate protein',c:'light',p:'Lite Ice Cream',col:['#8b5a44','#58c4dd'],i:[['shake',330,'ml'],['angel',15,'g'],['semi',60,'ml']],s:['Whisk everything until there are no lumps.',B],t:'Expect to re-spin. Lower-fat bases nearly always come out powdery first time.'},
+{id:'vprot',n:'Vanilla protein',c:'light',p:'Lite Ice Cream',col:['#fbf3dc','#7a8cff'],i:[['whey',30,'g'],['greek',80,'g'],['semi',300,'ml'],['sweet',1,'tbsp'],['vanilla',1,'tsp']],s:['Blend everything until smooth, then let the froth settle for 10 minutes.',B],t:'Add 1 tbsp milk before the re-spin if it\'s chalky.'},
+{id:'banana',n:'Banana and cinnamon',c:'light',p:'Lite Ice Cream',col:['#ffeb9c','#b0622d'],i:[['banana',200,'g'],['semi',200,'ml'],['cinn',.5,'tsp']],s:['Blend very ripe bananas with the milk and cinnamon.',B],t:'Brown, spotty bananas are sweet enough that you won\'t need sugar. 200g is about 2 bananas, peeled.'},
+{id:'froyo',n:'Berry frozen yoghurt',c:'light',p:'Frozen Yoghurt',col:['#b04a9c','#ffd0e6'],i:[['greek',250,'g'],['honey',40,'g'],['berries',130,'g']],s:['Thaw the berries, then blend with the yoghurt and honey.',B],t:'Use full-fat yoghurt. Fat-free sets icy. Not for babies under one, because of the honey.'},
+{id:'bowl',n:'Tropical smoothie bowl',c:'light',p:'Smoothie Bowl',col:['#ffc247','#e8447a'],i:[['mango',150,'g'],['banana',100,'g'],['greek',100,'g'],['oj',80,'ml']],s:['Thaw the mango and blend everything smooth.',B],t:'Top with granola and fresh fruit after spinning.'},
+{id:'coco',n:'Dairy-free coconut chocolate',c:'light',p:'Lite Ice Cream',df:1,col:['#7a4632','#e9f7f5'],i:[['coco',360,'ml'],['sugar',65,'g'],['cocoa',15,'g']],s:['Warm the coconut milk just enough to melt the lumps.','Whisk in the cocoa and sugar until smooth, then cool.',B],t:'Shake the tin hard before opening.'},
+{id:'malt',n:'Malteser milkshake',c:'shake',p:'Milkshake',now:1,col:['#c98d63','#c4122f'],i:[['ice',300,'g'],['milk',125,'ml'],['malt',40,'g']],s:['Spoon the ice cream into the tub and make a hole down the middle.','Pour in the milk and drop in the Maltesers.','Run Milkshake straight away.'],t:'No 24 hour wait. Too thick? Add 1 to 2 tbsp milk and re-spin.'},
+{id:'sshake',n:'Strawberry milkshake',c:'shake',p:'Milkshake',now:1,col:['#ff86a5','#fff3d6'],i:[['ice',300,'g'],['milk',100,'ml'],['straw',80,'g']],s:['Mash the strawberries well.','Spoon in the ice cream, make a hole down the middle, add the milk and strawberries.','Run Milkshake straight away.']}
+];
+const C=[['all','All'],['ready','Ready to make'],['favs','Favourites'],['ice','Ice cream'],['sorbet','Sorbet'],['gelato','Gelato'],['light','Lighter'],['shake','Milkshakes'],['boozy','Boozy'],['df','Dairy-free']];
+const KIT=[['Spare Creami tubs','ninja creami tubs'],['Digital kitchen scales','digital kitchen scales'],['Food thermometer (for gelato)','digital food thermometer'],['Freezer labels','freezer labels']];
+const TIPS=[
+['Before you freeze',['Stay under the MAX FILL line. Bases expand.','Freeze flat, on a level shelf. Never spin a tub that froze at an angle: melt it, whisk it and refreeze it level.','Ninja recommends an upright freezer rather than a chest freezer, between about -12 and -20°C.','Dissolve the sugar properly. Undissolved sugar turns gritty.','Keep two tubs on the go, one freezing and one ready.']],
+['Spinning',['Take the lid off and check the top. If there\'s a frozen peak, scrape it flat first.','Match the program to the base: low sugar or low fat goes on Lite, fruit on Sorbet, egg custard on Gelato.','Crumbly after the first spin is normal. Press Re-Spin.','Still dry? Add 1 tbsp milk (or juice for sorbet) and re-spin again.','It\'s loud. That\'s normal, but don\'t run programs back to back.']],
+['Mix-ins',['After spinning, dig a 4cm wide hole right to the bottom, drop the bits in, then run Mix-In.','Keep it to about 45g a tub, whichever size you have.','Don\'t re-spin before Mix-In.','Hard bits stay whole. Soft biscuits get crushed, so leave them chunky.','Fresh fruit, sauces and spreads go on top, not in.']],
+['Leftovers',['Smooth the top flat before it goes back in the freezer.','Set hard next time? Run the same program again. Still soft? Just scoop.','Re-spinning crushes any mix-ins further.','Best within about 2 weeks.']]];
+const STOP=['Solid blocks of ice or ice cubes','Loose frozen fruit or other hard, loose pieces','A tub frozen at an angle','An empty tub'];
+const FIX=[['Powdery or crumbly','The base is very cold. Re-Spin once. If it\'s still dry, add 1 tbsp milk and re-spin again.'],['Runny or soupy','It wasn\'t frozen hard enough. Put it back for several hours, give the next one the full 24, and spin it straight from the freezer.'],['Icy sides with a soft middle','Scrape the sides down once the machine has stopped, then Re-Spin.'],['Gritty','The sugar didn\'t dissolve. Next time whisk longer or warm the milk slightly.'],['Greasy or buttery bits','Too much cream, or spun too many times. Swap some of the cream for milk.'],['Install light is on or flashing','Something isn\'t seated. Refit the paddle in the lid, lock the lid on the bowl, then twist the bowl in again.'],['Bowl is stuck on the machine','Wait about 2 minutes, then hold the release button and twist.'],['Deluxe shows E1 or E2','The motor is overloaded. Unplug it, take the bowl off and let it cool for about 15 minutes.']];
+// ---- TikTok videos: [title, creator, link, recipe id to show it on]
+const TT=[
+['5 things to know before your first pint','fitnessproductfinder','7723270266981240078'],
+['How to spin your pints, add mix-ins and clean up','timcurry0030','7691702177496190222'],
+['A method for thick ice cream that isn\'t icy','creami101','7705495123995462934'],
+['Lessons from two years with a Creami','birdinadeficit','7694313693923839254'],
+['How to make the perfect Creami ice cream','scottyscheller','7399862724148104494'],
+['Salted caramel pretzel ice cream','michaelfinch','7710127368693714194','caramel'],
+['Double chocolate chip ice cream','karlabruzon','7386848881956359467','choc'],
+['Strawberry ice cream','fifiimarie','7245755719931415854','straw'],
+['Protein peanut butter cup','oliviaadriance','7425764647308905771','pb']];
+const tk=v=>`https://www.tiktok.com/@${v[1]}/video/${v[2]}`;
+// ---- state
+let size=get('size',1),favs=new Set(get('favs',[])),cup=new Set(get('cup',[])),plan=get('plan',{}),got=new Set(get('got',[])),extra=get('extra',[]),tubs=get('tubs',[]),notes=get('notes',{}),cat='all';
+const by=id=>R.find(r=>r.id===id);
+const tesco=q=>'https://www.tesco.com/groceries/en-GB/search?query='+encodeURIComponent(q);
+const term=k=>I[k][1]||I[k][0].toLowerCase();
+const fr=n=>{const w=Math.floor(n),f={25:'¼',5:'½',75:'¾'}[String(n-w).slice(2)];return f?(w||'')+f:String(Math.round(n*10)/10)};
+const amt=(n,u)=>{if(/^(g|ml)$/.test(u))return (n>=40?Math.round(n/5)*5:Math.round(n))+u;return fr(n)+(u[0]===' '?u+(n>1?'s':''):u?' '+u:'')};
+const all=r=>[...r.i.map(x=>[x[0],x[1]*size,x[2]]),...(r.m||[])];
+const miss=r=>all(r).filter(x=>!cup.has(x[0])).length;
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20z"/></svg>';
+function art(r){return `<img class="art" src="images/${r.id}.jpg" width="840" height="560" loading="lazy" alt="${r.n}" style="background:${r.col[0]}">`}
+function rowsFor(a,scale){return a.map(([k,n,u])=>`<li class="${cup.has(k)?'have':''}"><span class="dot"></span><span class="n">${I[k][0]}<br><small>${amt(n*scale,u)}${cup.has(k)?', got it':''}</small></span><a class="shop" href="${tesco(term(k))}" target="_blank" rel="noopener" aria-label="Find ${I[k][0]} at Tesco">Tesco</a></li>`).join('')}
+function card(r,open){const m=miss(r),f=favs.has(r.id),tag=[r.p,r.now?'no freezing':'24 hour freeze',r.nuts&&'contains nuts',r.alc&&'contains alcohol',r.df&&'dairy-free'].filter(Boolean).join(', ');
+return `<article class="card" data-id="${r.id}">${art(r)}<button class="fav" data-a="fav" aria-pressed="${f}" aria-label="Favourite ${r.n}">${HEART}</button><details ${open?'open':''}><summary><h3>${r.n}</h3><div class="meta">${tag}</div><span class="state ${m?'':'ok'}">${m?m+' to buy':'Ready to make'}</span></summary><div class="body">
+<h4>${r.now?'Ingredients':'Base'}</h4><ul class="rows">${rowsFor(r.i,size)}</ul>
+<h4>Method</h4><ol>${r.s.map(x=>`<li>${x}</li>`).join('')}${r.now?'':`<li>Lid off, then run <b>${r.p}</b>. Re-Spin if it's crumbly${r.m?', but only if you\'re skipping the mix-in':''}.</li>`}${r.m?'<li>Dig a 4cm hole to the bottom, add the mix-in and run <b>Mix-In</b>.</li>':''}</ol>
+${r.m?`<h4>Mix-in, added after spinning</h4><ul class="rows">${rowsFor(r.m,1)}</ul>`:''}
+${F[r.p]?`<p class="prog">No ${r.p} button on your model? Use ${F[r.p]}.</p>`:''}${r.t?`<p class="prog"><b>Tip:</b> ${r.t}</p>`:''}${TT.filter(v=>v[3]===r.id).map(v=>`<p class="prog"><b>Watch:</b> <a href="${tk(v)}" target="_blank" rel="noopener" style="color:var(--red);font-weight:600">${v[0]}</a> by @${v[1]} on TikTok. Their recipe differs from this one.</p>`).join('')}
+<div class="acts"><button class="btn" data-a="plan">${plan[r.id]?`On the list (${plan[r.id]}), add another`:'Add to shopping'}</button>${r.now?'':'<button class="btn ghost" data-a="freeze">Start freezing</button>'}</div>
+<h4><label for="n-${r.id}">My notes</label></h4><textarea id="n-${r.id}" data-note="${r.id}" rows="2" placeholder="Two re-spins, less sugar next time">${esc(notes[r.id]||'')}</textarea></div></details></article>`}
+function recipes(){const q=$('q').value.trim().toLowerCase();
+$('cats').innerHTML=C.map(([k,l])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${l}</button>`).join('');
+document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.size===size));
+const open=new Set([...document.querySelectorAll('#list details[open]')].map(d=>d.closest('.card').dataset.id));
+const l=R.filter(r=>(cat==='all'||(cat==='ready'?!miss(r):cat==='favs'?favs.has(r.id):cat==='df'?r.df:r.c===cat))&&(!q||(r.n+' '+all(r).map(x=>I[x[0]][0]).join(' ')).toLowerCase().includes(q)));
+$('list').innerHTML=l.map(r=>card(r,open.has(r.id))).join('')||`<div class="empty">${q?'Nothing matches that search. Try a single ingredient, like "mango".':cat==='ready'?'Nothing is ready yet. Tick what you\'ve got in Cupboard and matching recipes appear here.':cat==='favs'?'No favourites yet. Tap the heart on a recipe to keep it here.':'No recipes here.'}</div>`}
+const when=t=>new Date(t).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function freezer(){const now=Date.now(),D=864e5;
+$('tubs').innerHTML=tubs.map((t,k)=>{const r=by(t.id);if(!r)return'';const left=t.at+D-now,h=Math.floor(left/36e5),mn=Math.floor(left%36e5/6e4);const old=now-t.at>14*D;
+return `<div class="tub">${art(r)}<div><h3>${r.n}</h3><div class="big">${left>0?`${h}h ${mn}m to go`:old?'Past its best, use it up':'Ready to spin'}</div><div class="bar"><i style="width:${Math.max(2,Math.min(100,(now-t.at)/D*100))}%"></i></div><div class="meta">${left>0?'Ready '+when(t.at+D):'Run '+r.p+(r.m?', then Mix-In':'')}</div></div><label class="meta" style="grid-column:1/-1">Went in at<input type="datetime-local" data-at="${k}" value="${local(t.at)}"></label><div style="grid-column:1/-1"><button class="btn ghost" data-eat="${k}">Remove tub</button></div></div>`}).join('')||'<div class="empty">No tubs freezing. Pick a recipe and tap "Start freezing" when it goes in.</div>'}
+const local=t=>{const d=new Date(t);return new Date(t-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+let lines=[];
+function shopping(){const m={};for(const id in plan){const r=by(id);if(r)for(const[k,n,u]of all(r))if(!cup.has(k)){m[k]=m[k]||{n:0,u};m[k].n+=n*plan[id]}}
+lines=Object.entries(m).sort((a,b)=>I[a[0]][0].localeCompare(I[b[0]][0])).map(([k,v])=>({k,name:I[k][0],q:amt(v.n,v.u)}));
+$('src').textContent=Object.keys(plan).length?'Quantities are added up across your tubs. Anything in your cupboard is left off.':'Tap "Add to shopping" on a recipe and its ingredients land here.';
+$('shop').innerHTML=lines.map(l=>`<li class="${got.has(l.k)?'got':''}"><label><input type="checkbox" data-got="${l.k}" ${got.has(l.k)?'checked':''}><span>${l.name}<br><small>${l.q}</small></span></label><a class="shop" href="${tesco(term(l.k))}" target="_blank" rel="noopener" aria-label="Find ${l.name} at Tesco">Tesco</a></li>`).join('')+extra.map((e,k)=>`<li class="${e.g?'got':''}"><label><input type="checkbox" data-eg="${k}" ${e.g?'checked':''}><span>${esc(e.t)}</span></label><button class="x" data-ex="${k}" aria-label="Remove ${esc(e.t)}">×</button></li>`).join('')||'<li>Nothing to buy.</li>';
+$('plan').innerHTML=Object.keys(plan).filter(by).map(id=>`<li><span class="n">${by(id).n}<br><small>${plan[id]} tub${plan[id]>1?'s':''}</small></span><button class="x" data-less="${id}" aria-label="One less ${by(id).n}">−</button><button class="x" data-more="${id}" aria-label="One more ${by(id).n}">+</button></li>`).join('')||'<li>No recipes added yet.</li>'}
+function cupboard(){$('cup').innerHTML=Object.keys(I).sort((a,b)=>I[a][0].localeCompare(I[b][0])).map(k=>`<li><label><input type="checkbox" data-cup="${k}" ${cup.has(k)?'checked':''}>${I[k][0]}</label></li>`).join('')}
+function save(){put('size',size);put('favs',[...favs]);put('cup',[...cup]);put('plan',plan);put('got',[...got]);put('extra',extra);put('tubs',tubs);put('notes',notes)}
+function draw(){save();recipes();freezer();shopping()}
+const V=['recipes','freezer','shopping','cupboard','tips'];
+function view(first){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'recipes';V.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(!first){const y=document.querySelector('nav').offsetTop,t=document.querySelector('.top').offsetHeight;if(scrollY>t)scrollTo(0,t)}}
+$('tips').innerHTML=`<div class="stop"><h3>Never put these in</h3><ul>${STOP.map(x=>`<li>${x}</li>`).join('')}</ul>They can damage the machine. It shaves a frozen base; it isn't a blender.</div>`+TIPS.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')+`<div><h3>Watch on TikTok</h3><p class="meta">Many use American cups and brands, so check amounts against your own tub's MAX FILL line.</p><ul class="rows" style="padding:0">${TT.map(v=>`<li><span class="n">${v[0]}<br><small>@${v[1]}</small></span><a class="shop" style="background:var(--bg)" href="${tk(v)}" target="_blank" rel="noopener" aria-label="Watch ${v[0]} on TikTok">Watch</a></li>`).join('')}</ul></div>`+`<div class="fix"><h3>What's gone wrong?</h3>${FIX.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('')}</div>`;
+$('kit').innerHTML=KIT.map(([n,q])=>`<li><span class="n">${n}</span><a class="shop" href="https://www.amazon.co.uk/s?k=${encodeURIComponent(q)}" target="_blank" rel="noopener">Amazon</a></li>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.cat){cat=d.cat;const x=$('cats').scrollLeft;recipes();$('cats').scrollLeft=x}
+else if(d.size){size=+d.size;draw()}
+else if(d.a){const id=b.closest('.card').dataset.id;if(d.a==='fav')favs.has(id)?favs.delete(id):favs.add(id);if(d.a==='plan')plan[id]=(plan[id]||0)+1;if(d.a==='freeze'){tubs.push({id,at:Date.now()});draw();location.hash='freezer';return}draw()}
+else if(d.eat){tubs.splice(+d.eat,1);draw()}
+else if(d.ex){extra.splice(+d.ex,1);draw()}
+else if(d.more){plan[d.more]++;draw()}
+else if(d.less){if(--plan[d.less]<1)delete plan[d.less];draw()}
+else if(b.id==='clr'){cup.clear();draw();cupboard()}
+else if(b.id==='toCup'){lines.forEach(l=>{if(got.has(l.k))cup.add(l.k)});got.clear();extra=extra.filter(x=>!x.g);draw();cupboard()}
+else if(b.id==='copy'){const t=[...lines.filter(l=>!got.has(l.k)).map(l=>l.name+', '+l.q),...extra.filter(x=>!x.g).map(x=>x.t)].join('\n');const done=s=>{b.textContent=s;setTimeout(()=>b.textContent='Copy list',1500)};try{navigator.clipboard.writeText(t).then(()=>done('Copied'),()=>done('Could not copy'))}catch(x){done('Could not copy')}}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+if(d.cup){t.checked?cup.add(d.cup):cup.delete(d.cup);draw()}
+if(d.got){t.checked?got.add(d.got):got.delete(d.got);draw()}
+if(d.eg){extra[d.eg].g=t.checked;draw()}
+if(d.at&&t.value){tubs[d.at].at=new Date(t.value).getTime();draw()}});
+document.addEventListener('input',e=>{if(e.target.id==='q')recipes();const n=e.target.dataset.note;if(n){notes[n]=e.target.value;put('notes',notes)}});
+$('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('extra').value.trim();if(v){extra.push({t:v});$('extra').value='';draw()}});
+addEventListener('hashchange',()=>view());
+setInterval(()=>{if(!$('v-freezer').contains(document.activeElement))freezer()},6e4);
+draw();cupboard();view(true);
+}
+</script>
+</body>
+</html>
